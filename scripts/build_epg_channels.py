@@ -16,9 +16,16 @@ from xml.sax.saxutils import escape, quoteattr
 
 PREFERRED_SITES = [
     "programme-tv.net", "tv.sfr.fr", "chaines-tv.orange.fr",
-    "tv-programme.telecablesat.fr", "rts.ch", "teleboy.ch", "france.tv",
+    "tv-programme.telecablesat.fr", "rts.ch", "tv.blue.ch", "france.tv",
     "mon-programme-tv.be", "canalplus.com", "tvhebdo.com",
 ]
+# Quellen, die von GitHub aus erfahrungsgemaess nichts liefern, ganz hinten einsortieren
+LAST_RESORT_SITES = ["teleboy.ch"]
+# Sender, deren Programm in iptv-org/epg unter einer anderen ID gefuehrt wird
+ALIASES = {
+    "CanalAlphaJura.ch": "CanalAlphaJU.ch",
+    "CanalAlphaNeuchatel.ch": "CanalAlphaNE.ch",
+}
 
 
 def green_sites(epg_dir):
@@ -57,16 +64,23 @@ def main():
 
     def rank(item):
         site, _, lang, _ = item
-        pref = PREFERRED_SITES.index(site) if site in PREFERRED_SITES else len(PREFERRED_SITES)
+        if site in PREFERRED_SITES:
+            pref = PREFERRED_SITES.index(site)
+        elif site in LAST_RESORT_SITES:
+            pref = 999
+        else:
+            pref = len(PREFERRED_SITES)
         return (pref, lang != "fr", site)
 
     lines, found, missing = [], 0, []
     for tvg_id in wanted:
         feed = tvg_id.split("@")[1] if "@" in tvg_id else ""
-        opts = exact.get(tvg_id)
+        b = tvg_id.split("@")[0]
+        opts = list(exact.get(tvg_id) or [])
         if not opts and not re.search(r"plus\d|\+\d", feed, re.I):
             # Fallback auf den Sender ohne Feed (nicht fuer zeitversetzte "+1"-Feeds)
-            opts = base.get(tvg_id.split("@")[0])
+            opts = list(base.get(b) or [])
+        opts += base.get(ALIASES.get(b, ""), [])
         if not opts:
             missing.append(tvg_id)
             continue
