@@ -1,61 +1,143 @@
 {
   "name": "mama",
   "title": "Französisches Fernsehen",
-  "languages": ["fra"],
+  "languages": [
+    "fra"
+  ],
   "groups": [
     {
       "title": "1 · Frankreich – beliebteste Sender",
       "note": "Reihenfolge nach Marktanteil 2025 laut Médiamétrie (Jahreswerte, veröffentlicht 29.12.2025). Canal+ fehlt, weil Bezahlsender.",
       "channels": [
-        "TF1.fr", "France2.fr", "France3.fr", "M6.fr", "France5.fr", "CNews.fr",
-        "arte.fr", "TMC.fr", "BFMTV.fr", "W9.fr", "LCI.fr", "TFX.fr", "6ter.fr",
-        "RMCDecouverte.fr", "RMCStory.fr", "TF1SeriesFilms.fr", "LEquipe.fr",
-        "CStar.fr", "RMCLife.fr", "Gulli.fr", "France4.fr", "Franceinfo.fr",
-        "T18.fr", "NOVO19.fr"
+        "TF1.fr",
+        "France2.fr",
+        "France3.fr",
+        "M6.fr",
+        "France5.fr",
+        "CNews.fr",
+        "arte.fr",
+        "TMC.fr",
+        "BFMTV.fr",
+        "W9.fr",
+        "LCI.fr",
+        "TFX.fr",
+        "6ter.fr",
+        "RMCDecouverte.fr",
+        "RMCStory.fr",
+        "TF1SeriesFilms.fr",
+        "LEquipe.fr",
+        "CStar.fr",
+        "RMCLife.fr",
+        "Gulli.fr",
+        "France4.fr",
+        "Franceinfo.fr",
+        "T18.fr",
+        "NOVO19.fr"
       ]
     },
     {
       "title": "2 · Schweiz",
       "channels": [
-        "RTS1.ch", "RTS2.ch", "RTSInfo.ch", "LemanBleu.ch", "Canal9.ch",
-        "CanalAlphaNeuchatel.ch", "CanalAlphaNE.ch", "CanalAlphaJura.ch", "CanalAlphaJU.ch"
+        "RTS1.ch",
+        "RTS2.ch",
+        "RTSInfo.ch",
+        "LemanBleu.ch",
+        "Canal9.ch",
+        "CanalAlphaNeuchatel.ch",
+        "CanalAlphaNE.ch",
+        "CanalAlphaJura.ch",
+        "CanalAlphaJU.ch"
       ]
     },
     {
       "title": "3 · International",
       "channels": [
-        "TV5MondeEurope.fr", "TV5MondeFranceBelgiumSwitzerlandMonaco.fr",
-        "TV5MondeInfo.fr", "France24.fr"
+        "TV5MondeEurope.fr",
+        "TV5MondeFranceBelgiumSwitzerlandMonaco.fr",
+        "TV5MondeInfo.fr",
+        "France24.fr"
+      ]
+    },
+    {
+      "title": "4 · Golf (kostenlos)",
+      "note": "Nur frei empfangbare, werbefinanzierte Golfsender. Bezahlsender wie Golf+, Golf Channel oder Sky Sport Golf bleiben draussen.",
+      "channels": [
+        "PGATour.us",
+        "x:GolfPass",
+        "30AGolfKingdom.us"
       ]
     }
   ],
-  "rest_group": "4 · Weitere französischsprachige Sender",
+  "rest_group": "5 · Weitere französischsprachige Sender",
   "backup_group": "9 · Ersatz-Streams (falls ein Sender oben nicht läuft)",
-
   "exclude_channels": [
-    "CanalPlus.fr", "CanalPlusSport.fr"
+    "CanalPlus.fr",
+    "CanalPlusSport.fr"
   ],
   "exclude_name_patterns": [
-    "canal\\+", "golf", "bein", "rmc sport", "eurosport", "dazn", "\\bocs\\b",
-    "cin[eé]\\s?\\+", "disney", "paramount", "sky "
+    "canal\\+",
+    "golf",
+    "bein",
+    "rmc sport",
+    "eurosport",
+    "dazn",
+    "\\bocs\\b",
+    "cin[eé]\\s?\\+",
+    "disney",
+    "paramount",
+    "sky "
   ],
   "exclude_hosts": [
-    "freem3u.xyz", "workers.dev", "smartplaytv.in", "raw.githubusercontent.com",
-    "filegear-sg.me", "merlive.am"
+    "freem3u.xyz",
+    "workers.dev",
+    "smartplaytv.in",
+    "raw.githubusercontent.com",
+    "filegear-sg.me",
+    "merlive.am"
   ],
   "restricted_hosts": {
     "cdn-redge.media": {
       "note": "Dieser CDN fuehrt auch ein komplettes franzoesisches Bezahl-Paket. Von dort nur frei empfangbare Sender uebernehmen.",
       "allow_channels": [
-        "TF1.fr", "France2.fr", "France3.fr", "M6.fr", "France5.fr", "CNews.fr",
-        "arte.fr", "TMC.fr", "BFMTV.fr", "W9.fr", "LCI.fr", "TFX.fr", "6ter.fr",
-        "RMCDecouverte.fr", "RMCStory.fr", "TF1SeriesFilms.fr", "LEquipe.fr",
-        "CStar.fr", "RMCLife.fr", "Gulli.fr", "France4.fr", "Franceinfo.fr",
-        "T18.fr", "NOVO19.fr", "LCP.fr", "RTS1.ch",
-        "TV5MondeFranceBelgiumSwitzerlandMonaco.fr", "2MMonde.ma", "TV2.dz",
+        "TF1.fr",
+        "France2.fr",
+        "France3.fr",
+        "M6.fr",
+        "France5.fr",
+        "CNews.fr",
+        "arte.fr",
+        "TMC.fr",
+        "BFMTV.fr",
+        "W9.fr",
+        "LCI.fr",
+        "TFX.fr",
+        "6ter.fr",
+        "RMCDecouverte.fr",
+        "RMCStory.fr",
+        "TF1SeriesFilms.fr",
+        "LEquipe.fr",
+        "CStar.fr",
+        "RMCLife.fr",
+        "Gulli.fr",
+        "France4.fr",
+        "Franceinfo.fr",
+        "T18.fr",
+        "NOVO19.fr",
+        "LCP.fr",
+        "RTS1.ch",
+        "TV5MondeFranceBelgiumSwitzerlandMonaco.fr",
+        "2MMonde.ma",
+        "TV2.dz",
         "VaticanMedia.va"
       ]
     }
   },
-  "exclude_raw_ip_hosts": true
+  "exclude_raw_ip_hosts": true,
+  "title_streams": [
+    {
+      "id": "x:GolfPass",
+      "name": "GolfPass",
+      "match_title": "^GolfPass$"
+    }
+  ]
 }

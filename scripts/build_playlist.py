@@ -100,6 +100,20 @@ def main():
         if lg.get("in_use", True) and lg["channel"] not in logo:
             logo[lg["channel"]] = lg["url"]
 
+    # Streams ohne Kanal-ID, die ueber ihren Titel aufgenommen werden (z. B. GolfPass)
+    title_rules = []
+    for ts in cfg.get("title_streams", []):
+        channels[ts["id"]] = {"id": ts["id"], "name": ts["name"], "is_nsfw": False, "closed": None}
+        title_rules.append((re.compile(ts["match_title"], re.I), ts["id"]))
+    if title_rules:
+        for s in streams:
+            if s.get("channel"):
+                continue
+            for rx, pid in title_rules:
+                if rx.search(s.get("title") or ""):
+                    s["channel"] = pid
+                    break
+
     wanted_ids = [cid for g in cfg["groups"] for cid in g["channels"]]
     excl_ids = set(cfg.get("exclude_channels", []))
     excl_pat = re.compile("|".join(cfg.get("exclude_name_patterns", [])) or r"$^", re.I)
@@ -118,7 +132,9 @@ def main():
         in_lang = bool(feed_langs.get((cid, feed), set()) & langs)
         if not in_lang and cid not in wanted_ids:
             continue
-        if cid in excl_ids or excl_pat.search(ch["name"]) or excl_pat.search(s.get("title") or ""):
+        if cid not in wanted_ids and (
+            cid in excl_ids or excl_pat.search(ch["name"]) or excl_pat.search(s.get("title") or "")
+        ):
             removed["Bezahlsender"] += 1
             continue
         host = (urlparse(s["url"]).hostname or "").lower()
@@ -166,7 +182,10 @@ def main():
 
     def entry(s, group, backup=False):
         cid = s["channel"]
-        tvg_id = f"{cid}@{s['_feed']}" if s["_feed"] else cid
+        if cid.startswith("x:"):
+            tvg_id = ""
+        else:
+            tvg_id = f"{cid}@{s['_feed']}" if s["_feed"] else cid
         title = channels[cid]["name"]
         if backup:
             extras = ([s["quality"]] if s.get("quality") else []) + list(s.get("labels") or [])
@@ -215,7 +234,7 @@ def main():
         f.write(f'#EXTM3U x-tvg-url="{epg_url}" url-tvg="{epg_url}"\n')
         f.write("\n".join(out) + "\n")
     with open(os.path.join("build", cfg["name"] + ".ids.json"), "w", encoding="utf-8") as f:
-        json.dump(sorted(set(tvg_ids)), f, indent=1)
+        json.dump(sorted(t for t in set(tvg_ids) if t), f, indent=1)
 
     stats = {
         "sender": len(placed) + len(rest),

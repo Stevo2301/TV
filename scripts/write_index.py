@@ -22,7 +22,7 @@ if os.path.exists("public/mama.xml"):
 
 top_rows = []
 m3u = open("public/mama.m3u", encoding="utf-8").read()
-for tvg_id, group, name in re.findall(r'tvg-id="([^"]+)"[^\n]*group-title="([123][^"]*)",([^\n]+)', m3u):
+for tvg_id, group, name in re.findall(r'tvg-id="([^"]+)"[^\n]*group-title="([1234][^"]*)",([^\n]+)', m3u):
     top_rows.append((group.split(" ")[0], name, per_channel.get(tvg_id, 0)))
 
 now = dt.datetime.now(dt.timezone.utc).strftime("%d.%m.%Y %H:%M UTC")
