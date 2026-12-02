@@ -13,8 +13,17 @@ if os.path.exists("build/mama.epgstats.json"):
     epg = json.load(open("build/mama.epgstats.json", encoding="utf-8"))
 
 programmes = 0
+per_channel = {}
 if os.path.exists("public/mama.xml"):
-    programmes = len(re.findall(r"<programme ", open("public/mama.xml", encoding="utf-8").read()))
+    xml = open("public/mama.xml", encoding="utf-8").read()
+    for cid in re.findall(r'<programme [^>]*channel="([^"]+)"', xml):
+        per_channel[cid] = per_channel.get(cid, 0) + 1
+    programmes = sum(per_channel.values())
+
+top_rows = []
+m3u = open("public/mama.m3u", encoding="utf-8").read()
+for tvg_id, group, name in re.findall(r'tvg-id="([^"]+)"[^\n]*group-title="([123][^"]*)",([^\n]+)', m3u):
+    top_rows.append((group.split(" ")[0], name, per_channel.get(tvg_id, 0)))
 
 now = dt.datetime.now(dt.timezone.utc).strftime("%d.%m.%Y %H:%M UTC")
 rows = [
@@ -28,6 +37,9 @@ rows = [
     ("Nicht erreichbar aussortiert", stats["tote_streams"]),
 ]
 table = "\n".join(f"<tr><td>{html.escape(str(k))}</td><td>{html.escape(str(v))}</td></tr>" for k, v in rows)
+top_table = "\n".join(
+    f"<tr><td>{html.escape(g)}</td><td>{html.escape(n)}</td><td>{c}</td></tr>" for g, n, c in top_rows
+)
 page = f"""<!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TV – Status</title>
@@ -40,6 +52,9 @@ td{{padding:.25rem .75rem .25rem 0;vertical-align:top}}</style></head>
 <p><b>Programmführer (EPG, XMLTV):</b><br><code>{base}/mama.xml</code><br>
 gepackt: <code>{base}/mama.xml.gz</code></p>
 <table>{table}</table>
+<h2>Hauptsender und Programmdaten</h2>
+<table><tr><td><b>Gruppe</b></td><td><b>Sender</b></td><td><b>Sendungen im EPG</b></td></tr>
+{top_table}</table>
 <p>Wird jede Nacht automatisch aktualisiert. Quelle: iptv-org (Streams) und iptv-org/epg (Programmdaten).</p>
 </body></html>
 """
