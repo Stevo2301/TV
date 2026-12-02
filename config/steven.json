@@ -1,0 +1,179 @@
+{
+  "name": "steven",
+  "title": "Deutsch & Brasilianisch",
+  "sections": [
+    {
+      "key": "de",
+      "languages": [
+        "deu"
+      ],
+      "countries": [
+        "DE"
+      ],
+      "groups": [
+        {
+          "title": "1 · Deutschland – beliebteste Sender",
+          "note": "Reihenfolge nach Jahresmarktanteil 2025 (AGF, Gesamtpublikum): ZDF, Das Erste, RTL, Sat.1, VOX, ProSieben.",
+          "channels": [
+            "ZDF.de",
+            "DasErste.de",
+            "RTL.de",
+            "SAT1.de",
+            "VOX.de",
+            "ProSieben.de"
+          ]
+        },
+        {
+          "title": "2 · Deutschland – weitere große Sender",
+          "note": "Keine Rangfolge, nach Senderfamilien sortiert.",
+          "channels": [
+            "ZDFneo.de",
+            "ZDFinfo.de",
+            "3sat.de",
+            "arte.de",
+            "phoenix.de",
+            "tagesschau24.de",
+            "KiKA.de",
+            "ARDalpha.de",
+            "kabeleins.de",
+            "RTLZwei.de",
+            "SAT1Gold.de",
+            "sixx.de",
+            "ProSiebenMaxx.de",
+            "kabeleinsDoku.de",
+            "RTLup.de",
+            "Nitro.de",
+            "Voxup.de",
+            "RTLSuper.de",
+            "ntv.de",
+            "WELT.de",
+            "DMAX.de",
+            "TLC.de",
+            "TELE5.de",
+            "Sport1.de",
+            "ComedyCentral.de",
+            "Nickelodeon.de",
+            "DisneyTV.de"
+          ]
+        },
+        {
+          "title": "3 · Deutschland – Dritte Programme",
+          "channels": [
+            "SWRFernsehenRheinlandPfalz.de",
+            "SWRFernsehenBadenWurttemberg.de",
+            "WDRFernsehen.de",
+            "NDRFernsehen.de",
+            "BRFernsehen.de",
+            "hrfernsehen.de",
+            "MDRFernsehen.de",
+            "rbbFernsehen.de",
+            "SRFernsehen.de",
+            "RadioBremenFernsehen.de"
+          ]
+        }
+      ],
+      "rest_group": "4 · Deutschland – weitere Sender"
+    },
+    {
+      "key": "br",
+      "languages": [
+        "por"
+      ],
+      "countries": [
+        "BR"
+      ],
+      "groups": [
+        {
+          "title": "5 · Brasilien – beliebteste Sender",
+          "note": "Globo, Record, SBT nach Kantar IBOPE 2025 (Jahresmittel Grande São Paulo), danach Band, TV Brasil, RedeTV!, TV Cultura nach Kantar IBOPE Painel Nacional (Januar).",
+          "channels": [
+            "RedeGlobo.br",
+            "TVGloboSaoPaulo.br",
+            "Record.br",
+            "RecordTVSaoPaulo.br",
+            "SBTNacional.br",
+            "Band.br",
+            "TVBrasil.br",
+            "RedeTV.br",
+            "TVCultura.br"
+          ]
+        },
+        {
+          "title": "6 · Brasilien – Nachrichten",
+          "channels": [
+            "CNNBrasil.br",
+            "JovemPanNews.br",
+            "RecordNews.br",
+            "SBTNews.br",
+            "TimesBrasil.br",
+            "CanalGov.br"
+          ]
+        }
+      ],
+      "rest_group": "7 · Brasilien – weitere Sender"
+    }
+  ],
+  "backup_group": "9 · Ersatz-Streams (falls ein Sender oben nicht läuft)",
+  "exclude_channels": [
+    "BandSports.br",
+    "BandNews.br",
+    "Combate.br",
+    "ComedyCentralBrasil.br",
+    "SonyChannel.br",
+    "GloobWeb.br",
+    "NickOnline.br",
+    "NickOnlineBobEsponja.br",
+    "GloboNews.br"
+  ],
+  "exclude_name_patterns": [
+    "canal\\+",
+    "golf",
+    "bein",
+    "eurosport",
+    "\\bdazn\\b(?!.*pluto)",
+    "\\bsky\\b",
+    "sportv",
+    "premiere",
+    "telecine",
+    "\\bhbo\\b",
+    "\\bespn\\b",
+    "\\btnt\\b",
+    "multishow"
+  ],
+  "exclude_hosts": [
+    "freem3u.xyz",
+    "workers.dev",
+    "smartplaytv.in",
+    "raw.githubusercontent.com",
+    "filegear-sg.me",
+    "merlive.am",
+    "duckdns.org"
+  ],
+  "restricted_hosts": {
+    "nxplay.com.br": {
+      "note": "Fuehrt auch Bezahlsender (BandSports, Sony). Nur frei empfangbare Sender uebernehmen.",
+      "allow_channels": [
+        "RedeVida.br",
+        "TVGloboSaoPaulo.br"
+      ]
+    },
+    "cdn-redge.media": {
+      "note": "Fuehrt auch Bezahlpakete. Nur frei empfangbare Sender uebernehmen.",
+      "allow_channels": [
+        "Sport1.de",
+        "ZDFinfo.de",
+        "ZDFneo.de"
+      ]
+    }
+  },
+  "exclude_raw_ip_hosts": true,
+  "epg_preferred_sites": [
+    "web.magentatv.de",
+    "tv.blue.ch",
+    "sky.com",
+    "meuguia.tv",
+    "mi.tv",
+    "tv.sfr.fr",
+    "programme-tv.net"
+  ]
+}

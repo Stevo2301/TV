@@ -42,6 +42,11 @@ def green_sites(epg_dir):
 
 def main():
     ids_path, epg_dir, out_path = sys.argv[1:4]
+    preferred = PREFERRED_SITES
+    if len(sys.argv) > 4:
+        # Optional: eigene Reihenfolge der Quellen aus der Playlist-Konfiguration
+        cfg = json.load(open(sys.argv[4], encoding="utf-8"))
+        preferred = cfg.get("epg_preferred_sites", PREFERRED_SITES)
     wanted = json.load(open(ids_path, encoding="utf-8"))
     green = green_sites(epg_dir)
 
@@ -64,12 +69,12 @@ def main():
 
     def rank(item):
         site, _, lang, _ = item
-        if site in PREFERRED_SITES:
-            pref = PREFERRED_SITES.index(site)
+        if site in preferred:
+            pref = preferred.index(site)
         elif site in LAST_RESORT_SITES:
             pref = 999
         else:
-            pref = len(PREFERRED_SITES)
+            pref = len(preferred)
         return (pref, lang != "fr", site)
 
     lines, found, missing = [], 0, []

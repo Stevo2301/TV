@@ -5,24 +5,30 @@ import html
 import json
 import os
 import re
+import sys
+
+NAME = sys.argv[1] if len(sys.argv) > 1 else "mama"
+OUT = "index.html" if NAME == "mama" else f"{NAME}.html"
+TITLE = {"mama": "Französisches Fernsehen", "steven": "Deutsch & Brasilianisch"}.get(NAME, NAME)
+GROUP_RX = {"mama": "[1234]", "steven": "[1235-6]"}.get(NAME, "[0-8]")
 
 base = os.environ.get("PAGES_BASE", "https://stevo2301.github.io/TV")
-stats = json.load(open("build/mama.stats.json", encoding="utf-8"))
+stats = json.load(open(f"build/{NAME}.stats.json", encoding="utf-8"))
 epg = {}
-if os.path.exists("build/mama.epgstats.json"):
-    epg = json.load(open("build/mama.epgstats.json", encoding="utf-8"))
+if os.path.exists(f"build/{NAME}.epgstats.json"):
+    epg = json.load(open(f"build/{NAME}.epgstats.json", encoding="utf-8"))
 
 programmes = 0
 per_channel = {}
-if os.path.exists("public/mama.xml"):
-    xml = open("public/mama.xml", encoding="utf-8").read()
+if os.path.exists(f"public/{NAME}.xml"):
+    xml = open(f"public/{NAME}.xml", encoding="utf-8").read()
     for cid in re.findall(r'<programme [^>]*channel="([^"]+)"', xml):
         per_channel[cid] = per_channel.get(cid, 0) + 1
     programmes = sum(per_channel.values())
 
 top_rows = []
-m3u = open("public/mama.m3u", encoding="utf-8").read()
-for tvg_id, group, name in re.findall(r'tvg-id="([^"]*)"[^\n]*group-title="([1234][^"]*)",([^\n]+)', m3u):
+m3u = open(f"public/{NAME}.m3u", encoding="utf-8").read()
+for tvg_id, group, name in re.findall(r'tvg-id="([^"]*)"[^\n]*group-title="(' + GROUP_RX + r'[^"]*)",([^\n]+)', m3u):
     top_rows.append((group.split(" ")[0], name, per_channel.get(tvg_id, 0)))
 
 now = dt.datetime.now(dt.timezone.utc).strftime("%d.%m.%Y %H:%M UTC")
@@ -47,10 +53,10 @@ page = f"""<!DOCTYPE html>
 code{{background:#f2f2f2;padding:.15rem .35rem;border-radius:4px;word-break:break-all}}
 td{{padding:.25rem .75rem .25rem 0;vertical-align:top}}</style></head>
 <body>
-<h1>Französisches Fernsehen</h1>
-<p><b>Playlist (M3U):</b><br><code>{base}/mama.m3u</code></p>
-<p><b>Programmführer (EPG, XMLTV):</b><br><code>{base}/mama.xml</code><br>
-gepackt: <code>{base}/mama.xml.gz</code></p>
+<h1>{TITLE}</h1>
+<p><b>Playlist (M3U):</b><br><code>{base}/{NAME}.m3u</code></p>
+<p><b>Programmführer (EPG, XMLTV):</b><br><code>{base}/{NAME}.xml</code><br>
+gepackt: <code>{base}/{NAME}.xml.gz</code></p>
 <table>{table}</table>
 <h2>Hauptsender und Programmdaten</h2>
 <table><tr><td><b>Gruppe</b></td><td><b>Sender</b></td><td><b>Sendungen im EPG</b></td></tr>
@@ -59,5 +65,5 @@ gepackt: <code>{base}/mama.xml.gz</code></p>
 </body></html>
 """
 os.makedirs("public", exist_ok=True)
-open("public/index.html", "w", encoding="utf-8").write(page)
-print("index.html geschrieben")
+open(os.path.join("public", OUT), "w", encoding="utf-8").write(page)
+print(OUT, "geschrieben")

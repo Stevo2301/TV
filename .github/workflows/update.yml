@@ -40,6 +40,10 @@ jobs:
       - name: Playlist bauen
         run: python scripts/build_playlist.py config/mama.json public
 
+      - name: Playlist Steven bauen
+        continue-on-error: true   # Fehler hier darf Mamas Playlist nicht blockieren
+        run: python scripts/build_playlist.py config/steven.json public
+
       - name: EPG-Werkzeug von iptv-org holen
         run: |
           git clone --depth 1 -b master https://github.com/iptv-org/epg.git epg
@@ -48,12 +52,24 @@ jobs:
       - name: Senderliste fuer EPG erzeugen
         run: python scripts/build_epg_channels.py build/mama.ids.json epg build/mama.channels.xml
 
+      - name: Senderliste fuer EPG Steven erzeugen
+        continue-on-error: true
+        run: python scripts/build_epg_channels.py build/steven.ids.json epg build/steven.channels.xml config/steven.json
+
       - name: Programmdaten laden
         continue-on-error: true
         working-directory: epg
         timeout-minutes: 120
         run: |
           npm run grab --- --channels=../build/mama.channels.xml --output=../public/mama.xml \
+            --days=3 --maxConnections=8 --timeout=20000 --gzip
+
+      - name: Programmdaten Steven laden
+        continue-on-error: true
+        working-directory: epg
+        timeout-minutes: 120
+        run: |
+          npm run grab --- --channels=../build/steven.channels.xml --output=../public/steven.xml \
             --days=3 --maxConnections=8 --timeout=20000 --gzip
 
       - name: Falls EPG fehlt, letzte Version behalten
@@ -66,8 +82,20 @@ jobs:
             curl -fsSL "$PAGES_BASE/mama.xml.gz" -o public/mama.xml.gz || true
           fi
 
+      - name: Falls EPG Steven fehlt, letzte Version behalten
+        continue-on-error: true
+        run: |
+          n=$(grep -c "<programme " public/steven.xml 2>/dev/null || echo 0)
+          echo "Sendungen im neuen EPG Steven: $n"
+          if [ "$n" -lt 500 ]; then
+            curl -fsSL "$PAGES_BASE/steven.xml" -o public/steven.xml || true
+            curl -fsSL "$PAGES_BASE/steven.xml.gz" -o public/steven.xml.gz || true
+          fi
+
       - name: Statusseite schreiben
-        run: python scripts/write_index.py
+        run: |
+          python scripts/write_index.py
+          python scripts/write_index.py steven || echo "Statusseite Steven fehlgeschlagen"
 
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -88,7 +88,6 @@ def main():
     streams = load("streams")
     logos = load("logos")
 
-    langs = set(cfg["languages"])
     main_feed, feed_langs = {}, {}
     for fd in feeds:
         feed_langs[(fd["channel"], fd["id"])] = set(fd.get("languages") or [])
@@ -114,7 +113,33 @@ def main():
                     s["channel"] = pid
                     break
 
-    wanted_ids = [cid for g in cfg["groups"] for cid in g["channels"]]
+    # Abschnitte: jeder hat eigene Filter (Sprache/Land), Gruppen und eine Restgruppe.
+    # Alte Konfigurationen ohne "sections" bilden genau einen Abschnitt.
+    sections = cfg.get("sections") or [{
+        "languages": cfg.get("languages", []),
+        "groups": cfg["groups"],
+        "rest_group": cfg["rest_group"],
+    }]
+    all_groups = [g for sec in sections for g in sec["groups"]]
+    wanted_ids = [cid for g in all_groups for cid in g["channels"]]
+    wanted_section = {}
+    for i, sec in enumerate(sections):
+        for g in sec["groups"]:
+            for cid in g["channels"]:
+                wanted_section.setdefault(cid, i)
+
+    def section_of(cid, feed):
+        if cid in wanted_section:
+            return wanted_section[cid]
+        fl = feed_langs.get((cid, feed), set())
+        country = channels[cid].get("country")
+        for i, sec in enumerate(sections):
+            if sec.get("languages") and not (fl & set(sec["languages"])):
+                continue
+            if sec.get("countries") and country not in sec["countries"]:
+                continue
+            return i
+        return None
     excl_ids = set(cfg.get("exclude_channels", []))
     excl_pat = re.compile("|".join(cfg.get("exclude_name_patterns", [])) or r"$^", re.I)
     excl_hosts = cfg.get("exclude_hosts", [])
@@ -129,8 +154,8 @@ def main():
         if ch.get("is_nsfw") or ch.get("closed"):
             continue
         feed = s.get("feed") or main_feed.get(cid)
-        in_lang = bool(feed_langs.get((cid, feed), set()) & langs)
-        if not in_lang and cid not in wanted_ids:
+        sec_idx = section_of(cid, feed)
+        if sec_idx is None:
             continue
         if cid not in wanted_ids and (
             cid in excl_ids or excl_pat.search(ch["name"]) or excl_pat.search(s.get("title") or "")
@@ -156,6 +181,7 @@ def main():
             continue
         s = dict(s)
         s["_feed"] = feed
+        s["_section"] = sec_idx
         candidates.append(s)
 
     dead = 0
@@ -202,25 +228,31 @@ def main():
         lines.append(s["url"])
         return tvg_id, lines
 
-    out, tvg_ids, missing, placed = [], [], [], set()
-    for g in cfg["groups"]:
-        for cid in g["channels"]:
-            if cid in by_channel:
-                tid, lines = entry(by_channel[cid][0], g["title"])
-                out += lines
-                tvg_ids.append(tid)
-                placed.add(cid)
-            else:
-                missing.append(cid)
-
-    rest = sorted((c for c in by_channel if c not in placed), key=lambda c: channels[c]["name"].lower())
-    for cid in rest:
-        tid, lines = entry(by_channel[cid][0], cfg["rest_group"])
-        out += lines
-        tvg_ids.append(tid)
+    out, tvg_ids, missing, placed, order = [], [], [], set(), []
+    for i, sec in enumerate(sections):
+        for g in sec["groups"]:
+            for cid in g["channels"]:
+                if cid in by_channel and cid not in placed:
+                    tid, lines = entry(by_channel[cid][0], g["title"])
+                    out += lines
+                    tvg_ids.append(tid)
+                    placed.add(cid)
+                    order.append(cid)
+                elif cid not in by_channel:
+                    missing.append(cid)
+        rest_i = sorted(
+            (c for c, lst in by_channel.items() if c not in placed and lst[0]["_section"] == i),
+            key=lambda c: channels[c]["name"].lower(),
+        )
+        for cid in rest_i:
+            tid, lines = entry(by_channel[cid][0], sec["rest_group"])
+            out += lines
+            tvg_ids.append(tid)
+            placed.add(cid)
+            order.append(cid)
 
     backups = 0
-    for cid in [c for g in cfg["groups"] for c in g["channels"]] + rest:
+    for cid in order:
         for s in by_channel.get(cid, [])[1:]:
             tid, lines = entry(s, cfg["backup_group"], backup=True)
             out += lines
@@ -237,7 +269,7 @@ def main():
         json.dump(sorted(t for t in set(tvg_ids) if t), f, indent=1)
 
     stats = {
-        "sender": len(placed) + len(rest),
+        "sender": len(placed),
         "ersatz_streams": backups,
         "entfernt": removed,
         "tote_streams": dead,
