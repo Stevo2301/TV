@@ -70,6 +70,15 @@
             "SRFernsehen.de",
             "RadioBremenFernsehen.de"
           ]
+        },
+        {
+          "title": "3a · Schweiz (SRF)",
+          "note": "SRF 1 und SRF zwei haben bei iptv-org derzeit keinen Stream; sie erscheinen automatisch, sobald einer eingereicht wird.",
+          "channels": [
+            "SRF1.ch",
+            "SRFzwei.ch",
+            "SRFinfo.ch"
+          ]
         }
       ],
       "rest_group": "4 · Deutschland – weitere Sender"
@@ -162,7 +171,10 @@
       "allow_channels": [
         "Sport1.de",
         "ZDFinfo.de",
-        "ZDFneo.de"
+        "ZDFneo.de",
+        "SRFinfo.ch",
+        "SRF1.ch",
+        "SRFzwei.ch"
       ]
     }
   },
