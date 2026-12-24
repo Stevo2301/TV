@@ -9,8 +9,8 @@ import sys
 
 NAME = sys.argv[1] if len(sys.argv) > 1 else "mama"
 OUT = "index.html" if NAME == "mama" else f"{NAME}.html"
-TITLE = {"mama": "Französisches Fernsehen", "steven": "Deutsch & Brasilianisch"}.get(NAME, NAME)
-GROUP_RX = {"mama": "[1234]", "steven": "[1235-6]"}.get(NAME, "[0-8]")
+TITLE = {"mama": "Französisches Fernsehen", "steven": "Deutsch & Brasilianisch", "kinder": "Kinderfernsehen Deutsch & Französisch"}.get(NAME, NAME)
+GROUP_RX = {"mama": "[1234]", "steven": "[1235-6]", "kinder": "[13]"}.get(NAME, "[0-8]")
 
 base = os.environ.get("PAGES_BASE", "https://stevo2301.github.io/TV")
 stats = json.load(open(f"build/{NAME}.stats.json", encoding="utf-8"))

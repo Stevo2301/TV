@@ -1,0 +1,68 @@
+{
+  "name": "kinder",
+  "title": "Kinderfernsehen Deutsch & Französisch",
+  "sections": [
+    {
+      "key": "de",
+      "languages": ["deu"],
+      "categories": ["kids"],
+      "groups": [
+        {
+          "title": "1 · Deutsch – große Kindersender",
+          "channels": [
+            "KiKA.de",
+            "RTLSuper.de",
+            "TOGGOplus.de",
+            "DisneyChannel.de",
+            "DisneyTV.de",
+            "Nickelodeon.de",
+            "ORFKids.at",
+            "NickSchweiz.ch"
+          ]
+        }
+      ],
+      "rest_group": "2 · Deutsch – weitere Kindersender"
+    },
+    {
+      "key": "fr",
+      "languages": ["fra"],
+      "categories": ["kids"],
+      "groups": [
+        {
+          "title": "3 · Französisch – große Kindersender",
+          "note": "Frei empfangbar in Frankreich: Gulli, France 4 (Kinderprogramm Okoo tagsüber).",
+          "channels": [
+            "Gulli.fr",
+            "France4.fr"
+          ]
+        }
+      ],
+      "rest_group": "4 · Französisch – weitere Kindersender"
+    }
+  ],
+  "backup_group": "9 · Ersatz-Streams (falls ein Sender oben nicht läuft)",
+  "exclude_channels": [
+    "CanalJ.fr", "TiJi.fr", "DisneyChannel.fr", "DisneyChannel.be", "DisneyJr.fr",
+    "TeletoonPlus.fr", "PiwiPlus.fr", "Boomerang.fr", "Nickelodeon.fr",
+    "NickelodeonJunior.fr", "Nicktoons.fr", "NickJr.de", "Nicktoons.de",
+    "CartoonNetworkCEE.uk", "CartoonitoCEE.uk", "BabyTV.uk"
+  ],
+  "exclude_name_patterns": [
+    "canal\\+", "\\bsky\\b", "\\bocs\\b", "\\bxxx\\b"
+  ],
+  "exclude_hosts": [
+    "freem3u.xyz", "workers.dev", "smartplaytv.in", "raw.githubusercontent.com",
+    "filegear-sg.me", "merlive.am", "duckdns.org", "omxx.net"
+  ],
+  "restricted_hosts": {
+    "cdn-redge.media": {
+      "note": "Fuehrt auch Bezahlpakete. Nur frei empfangbare Sender uebernehmen.",
+      "allow_channels": ["France4.fr", "Gulli.fr"]
+    }
+  },
+  "exclude_raw_ip_hosts": true,
+  "epg_preferred_sites": [
+    "web.magentatv.de", "tv.magenta.at", "tv.blue.ch",
+    "programme-tv.net", "tv.sfr.fr", "chaines-tv.orange.fr"
+  ]
+}

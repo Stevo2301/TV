@@ -138,6 +138,8 @@ def main():
                 continue
             if sec.get("countries") and country not in sec["countries"]:
                 continue
+            if sec.get("categories") and not (set(channels[cid].get("categories") or []) & set(sec["categories"])):
+                continue
             return i
         return None
     excl_ids = set(cfg.get("exclude_channels", []))
